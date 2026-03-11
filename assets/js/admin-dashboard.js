@@ -13,7 +13,7 @@ const data = await res.json();
 
 if(!data.authenticated || data.role !== "admin"){
 
-window.location.href = "https://agtechscript.in";
+window.location.href = "https://admin.agtechscript.in";
 
 return;
 }
