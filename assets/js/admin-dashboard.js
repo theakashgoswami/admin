@@ -55,6 +55,45 @@ credentials:"include"
 });
 
 window.location.href="https://agtechscript.in";
+async function loadRecent(){
 
+const res = await fetch(
+"https://api.agtechscript.in/api/admin/recent-activity",
+{
+credentials:"include",
+headers:{
+"X-Client-Host":window.location.host
+}
+});
+
+const data = await res.json();
+
+if(!data.success) return;
+
+let html = "";
+
+data.quiz.forEach(q=>{
+html += `
+<div class="activity-item">
+🧠 ${q.user_id} scored ${q.score}
+<span>${q.created_at}</span>
+</div>
+`;
+});
+
+data.purchases.forEach(p=>{
+html += `
+<div class="activity-item">
+💰 ${p.user_id} purchased ₹${p.amount}
+<span>${p.created_at}</span>
+</div>
+`;
+});
+
+document.getElementById("recentActivity").innerHTML = html;
+
+}
+
+loadRecent();
 }
 loadDashboard();
