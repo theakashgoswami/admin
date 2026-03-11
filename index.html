@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Admin Dashboard • AG TechScript</title>
+
+<link rel="stylesheet" href="/assets/css/admin.css">
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar">
+
+<h2 class="logo">AG Admin</h2>
+
+<nav>
+
+<a href="/admin/index.html" class="active">Dashboard</a>
+<a href="/admin/quiz.html">Quiz Manager</a>
+<a href="/admin/purchases.html">Purchases</a>
+<a href="/admin/rewards.html">Rewards</a>
+<a href="/admin/redeems.html">Redeems</a>
+<a href="/admin/users.html">Users</a>
+
+</nav>
+
+</aside>
+
+<!-- MAIN -->
+<main class="admin-main">
+
+<header class="admin-header">
+
+<h1>Dashboard</h1>
+
+<div class="admin-user">
+
+<span id="adminId"></span>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+</header>
+
+<!-- STATS -->
+<section class="stats-grid">
+
+<div class="stat-card">
+<h3>Total Users</h3>
+<p id="statUsers">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Quiz Played</h3>
+<p id="statQuiz">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Total Purchases</h3>
+<p id="statPurchases">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Total Points</h3>
+<p id="statPoints">0</p>
+</div>
+
+</section>
+
+<!-- RECENT -->
+<section class="recent">
+
+<h2>Recent Activity</h2>
+
+<div id="recentActivity">
+Loading...
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="/assets/js/admin-dashboard.js"></script>
+
+</body>
+</html>
