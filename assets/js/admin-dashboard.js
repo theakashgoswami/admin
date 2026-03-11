@@ -1,3 +1,29 @@
+async function checkAdmin(){
+
+const res = await fetch(
+"https://api.agtechscript.in/api/auth/status",
+{
+credentials:'include',
+headers:{
+"X-Client-Host":window.location.host
+}
+});
+
+const data = await res.json();
+
+if(!data.authenticated || data.role !== "ADMIN"){
+
+window.location.href = "https://agtechscript.in";
+
+return;
+}
+
+document.getElementById("adminId").textContent = data.user_id;
+
+}
+
+checkAdmin();
+
 async function loadDashboard(){
 
 const res = await fetch(
@@ -19,5 +45,16 @@ document.getElementById("statPurchases").textContent = data.purchases;
 document.getElementById("statPoints").textContent = data.points;
 
 }
+async function logout(){
 
+await fetch(
+"https://api.agtechscript.in/api/auth/logout",
+{
+method:"POST",
+credentials:"include"
+});
+
+window.location.href="https://agtechscript.in";
+
+}
 loadDashboard();
