@@ -11,7 +11,7 @@ headers:{
 
 const data = await res.json();
 
-if(!data.authenticated || data.role !== "ADMIN"){
+if(!data.authenticated || data.role !== "admin"){
 window.location.href="/";
 }
 
